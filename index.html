@@ -1,25 +1,157 @@
 <!doctype html>
 <html>
 <head>
-    <meta charset="utf-8">
-    <title>Darya's Website</title>
-    <link href="style.css" rel="stylesheet" type="text/css">
-    <link rel="stylesheet" href="nav.css">
+<meta charset="utf-8">
+<title>index.html</title>
+<link href="style.css" rel="stylesheet" type="text/css">
 </head>
+	 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Nav Bar</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, sans-serif;
+    }
 
-<body>
-    <!-- Horizontal Nav Bar -->
-    <nav class="horizontal-nav">
-        <div class="logo">Darya's Website</div>
-        <ul class="nav-links">
-            <li><a href="index.html" class="active">Home</a></li>
-            <li><a href="projects.html">Projects</a></li>
-        </ul>
-    </nav>
+    body {
+      display: flex;
+      min-height: 100vh;
+    }
 
-    <center>
-        <h1> Darya's Website </h1>
+    /* --- HORIZONTAL NAV (Home Page) --- */
+    body.home-layout {
+      flex-direction: column;
+    }
+
+    body.home-layout nav {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 1rem 2rem;
+      background: #1e293b;
+      color: white;
+    }
+
+    body.home-layout .nav-links {
+      display: flex;
+      flex-direction: row;
+      gap: 1.5rem;
+    }
+
+    /* --- VERTICAL NAV (Other Pages) --- */
+    body.sidebar-layout {
+      flex-direction: row;
+    }
+
+    body.sidebar-layout nav {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 220px;
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+      background: #1e293b;
+      color: white;
+      gap: 2rem;
+    }
+
+    body.sidebar-layout .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      width: 100%;
+    }
+
+    /* Shared link styles */
+    .logo {
+      font-weight: bold;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 0.4rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: white;
+      background: #334155;
+    }
+
+    /* Main content area */
+    main {
+      flex: 1;
+      padding: 2rem;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+  </style>
+
+<body class="home-layout">
+
+  <nav>
+    <div class="logo" onclick="showPage('home')">My CSP Portfolio</div>
+    <div class="nav-links">
+      <a onclick="showPage('home')" class="active" data-page="home">Home</a>
+      <a onclick="showPage('project1')" data-page="project1">Project 1</a>
+      <a onclick="showPage('project2')" data-page="project2">Project 2</a>
+    </div>
+  </nav>
+
+  <main>
+	  <center>
+    <section id="home" class="page active">
+      <h1>Darya's Website</h1>
         <img src="https://raw.githubusercontent.com/Darya0801143/CSPWeb/refs/heads/main/Screenshot%202026-12-17%20091711.png">
-    </center> 
+	</section>  
+	  </center>
+	  
+    <section id="project1" class="page">
+      <h1>Project 1</h1>
+      <p>Now the navigation bar is vertical on the left.</p>
+    </section>
+
+    <section id="project2" class="page">
+      <h1>Project 2</h1>
+      <p>Replace this content with your second project.</p>
+    </section>
+  </main>
+
+  <script>
+    function showPage(pageId) {
+      // Switch between horizontal (home) and vertical (other pages)
+      if (pageId === 'home') {
+        document.body.className = 'home-layout';
+      } else {
+        document.body.className = 'sidebar-layout';
+      }
+
+      // Show only the selected page section
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.toggle('active', page.id === pageId);
+      });
+
+      // Highlight the active nav link
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.classList.toggle('active', link.dataset.page === pageId);
+      });
+    }
+  </script>
+	
 </body>
 </html>
